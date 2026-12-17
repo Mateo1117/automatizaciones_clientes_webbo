@@ -80,18 +80,10 @@ columna es del asesor.
 
 ---
 
-## 4. Qué significa
+## 4. Quién es
 
-El que corre hoy es **una copia del flujo anterior a octubre**, ejecutándose con el token de
-la app privada **62280247**. No es el n8n de `flow.mcmasociados.tech` (caído, 502).
+La integración 62280247 es **"Solvot embudo Conaring"** — el embudo de Solvot, conectado a
+HubSpot. Confirmado por `hs_object_source_detail_1` en los contactos que crea. No es n8n.
 
-Corregir los datos de HubSpot sin corregir ese flujo no sirve: **cada lead nuevo vuelve a
-salir descalificado** al quinto día. Hay que encontrar dónde corre:
-
-> HubSpot → **Desarrollo → Aplicaciones privadas → Ir a aplicaciones antiguas** → la app con
-> **ID 62280247** → pestaña de **registros (logs)**: muestra cada llamada que hace y desde
-> dónde.
-
-Si no se encuentra, la alternativa drástica es **rotar o revocar el token de esa app**: el
-flujo deja de poder escribir en HubSpot y aparece quien lo administra. Ojo, eso **detiene
-también los mensajes** a los leads nuevos hasta que se reemplace.
+El embudo se armó replicando la lógica **anterior a octubre**. La especificación corregida
+para aplicarle está en `spec-solvot-embudo-conaring.md`.
