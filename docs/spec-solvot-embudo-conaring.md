@@ -71,8 +71,14 @@ a la vista.
 
 ## Implementación (17-dic) — en el repo `solvot_mcm_salud`
 
-Rama `claude/conaring-embudo-hubspot`, commit `5f0474e`, subida y al día con `main` (17-dic).
-Pruebas del bot sobre el `main` actual: 3425/3425. **Falta desplegar y correr el SQL.**
+Rama `claude/conaring-embudo-hubspot`, commit `3f954ef`, subida y al día con `main` (17-dic).
+Pruebas del bot sobre el `main` actual: 3440/3440. **Falta desplegar y correr el SQL.**
+
+**Notas (agregado el 17-dic):** Solvot no estaba dejando ninguna nota (0 notas en los 8 leads
+más recientes de Tatika). Ahora, cada vez que escribe `automatizacion`, deja una nota en la
+ficha con los mismos textos que usaba n8n, con este formato: *"Título - Detalle / Fecha /
+Origen: Solvot / embudo …"*. Las fallas de bienvenida y los leads sin celular llevan el motivo
+en la nota. Los textos viven en `hubspot.notas` de la definición (los pone el SQL).
 
 Despliegue (desde el equipo que tiene la llave SSH del VPS y los webhooks):
 
