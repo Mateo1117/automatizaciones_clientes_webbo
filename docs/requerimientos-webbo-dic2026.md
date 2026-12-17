@@ -121,6 +121,29 @@ lo que la integración escribió y quedó intacto.
 
 ---
 
+## Decisiones (17-dic) y lo aplicado
+
+| Tema | Decisión | Estado |
+|---|---|---|
+| Gestión comercial | Revertir **sólo Jenny Porras y Jessica Fajardo** | ✅ aplicado y verificado: `gesti_n_comercial` vacía; su estado del lead (`Contactado`, del asesor) intacto |
+| Estado del lead al cerrar | **`Error`** si la automatización falla al arrancar; **`Ilocalizable`** si arrancó y el cliente no respondió. Nunca escribir gestión comercial | regla para la automatización — pendiente de dónde aplicarla |
+| Chat web | **Sólo leads nuevos**: `fuente = 'Facebook - Whatsapp'`, `punto_de_contacto = 'DIGITAL'`. Los 196 existentes no se tocan | regla para la automatización — pendiente de dónde aplicarla |
+
+### La integración 62280247 sigue viva
+
+Según el equipo, esa integración "era el n8n, pero ya no existe". Los datos dicen otra cosa:
+**escribió en HubSpot el 17-dic a las 11:49** (Colombia), y los leads de Tatiká creados del
+13 al 17-dic tienen `Iniciada` puesto por ella. El n8n de `flow.mcmasociados.tech` está
+caído (502), así que no es ese.
+
+Algo con el token de esa app privada sigue procesando leads — y con las reglas viejas: es lo
+que descalifica y no pone estado del lead. Mientras no se identifique, **las dos reglas de
+arriba no tienen dónde aplicarse** y el problema del correo se repetirá con cada lead nuevo.
+
+Cómo identificarla: HubSpot → **Desarrollo → Aplicaciones privadas → Ir a aplicaciones
+antiguas** → buscar la de **ID 62280247**. El nombre de la app y su pestaña de **registros
+(logs)** muestran desde dónde llegan las llamadas.
+
 ## Seguridad
 
 El token de HubSpot (`pat-na1-…`) se pegó en el chat. **Hay que rotarlo al terminar**:
