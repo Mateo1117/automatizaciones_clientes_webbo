@@ -73,9 +73,10 @@ columna es del asesor.
 
 ### Otras señales de que es una versión vieja
 
-- **`proyecto = Tatika` en los 110 leads del chat web.** La versión corregida en octubre
-  tomaba el proyecto real que manda el formulario; la vieja lo fijaba en Tatika. Si por el
-  chat entra algún lead de otro proyecto, hoy queda mal clasificado.
+- ~~`proyecto = Tatika` en los 110 leads del chat web.~~ **Corregido el 17-dic tras leer el
+  código:** Solvot escribe el `proyecto` del embudo que atendió el chat (Tatika o Colina), no un
+  valor fijo. Que salgan todos Tatika refleja que el chat lo atiende el embudo de Tatika; no es
+  un error de la integración.
 - **Escribe `motivos_descalificaci_n`**, que en octubre se dejó de escribir.
 
 ---

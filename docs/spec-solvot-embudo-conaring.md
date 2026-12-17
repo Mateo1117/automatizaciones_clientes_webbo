@@ -35,7 +35,7 @@ corresponde. El detalle medido está en `flujo-actual-propiedades.md`.
 | **D** | Pide llamada | `Llamar` | **`Agendamiento Llamada`** | — |
 | **E** | Pide visita | `Agendar Cita` | **`Agendamiento visita`** | — |
 | **F** | No le interesa | `Finalizada` | **`Descartado`** | — |
-| **G1** | Termina sin respuesta, **después de haber respondido** alguna vez | `Finalizo sin Exito` | `Contactado` | — |
+| **G1** | Termina sin respuesta, **después de haber respondido** alguna vez | `Finalizo sin Exito` | — (ya quedó `Contactado` en C; no se pisa por si el asesor lo cambió) | — |
 | **G2** | Termina sin respuesta, **nunca respondió** | `Finalizo sin Exito` | **`ilocalizable`** | — |
 | **H** | Falla técnica: no se pudo arrancar o enviar | `Error` | **`Error`** | — |
 
@@ -45,7 +45,7 @@ corresponde. El detalle medido está en `flujo-actual-propiedades.md`.
 
 | Paso | Hoy | Cambio |
 |---|---|---|
-| A | `fuente = WEB CONARING`, `punto_de_contacto = WHATSAPP`, `proyecto` siempre `Tatika` | fuente y punto según la tabla; **`proyecto` = el que llega del formulario**, no fijo |
+| A | `fuente = WEB CONARING`, `punto_de_contacto = WHATSAPP` | fuente y punto según la tabla (`proyecto` ya sale del embudo que atiende el chat; no se toca) |
 | C | además escribe `gesti_n_comercial = Seguimiento` | quitar |
 | D | escribe `gesti_n_comercial = Seguimiento Tibio`, no escribe estado | quitar gestión; agregar `Agendamiento Llamada` |
 | E | escribe `gesti_n_comercial = Seguimiento Tibio`, no escribe estado | quitar gestión; agregar `Agendamiento visita` |
@@ -66,6 +66,27 @@ a la vista.
   17-dic).
 - Los leads del chat web que crea el **plugin de WordPress** ("CRM Perks Wordpress Plugin",
   también con `WEB CONARING`) **no** entran en este cambio: no son de Solvot.
+
+---
+
+## Implementación (17-dic) — en el repo `solvot_mcm_salud`
+
+Rama local `claude/conaring-embudo-hubspot`, commit `d547fa2`, **aún sin subir**.
+
+1. **Código del motor** (`apps/bot/src/services/embudoBotones.js`), compatible con los demás
+   embudos: dos llaves nuevas y opcionales en la definición.
+   - `crm_bienvenida_fallida` → paso **H** cuando la bienvenida no se puede enviar (antes no se
+     escribía nada en HubSpot).
+   - `sin_respuesta.crm_si_respondio` → paso **G1**; `sin_respuesta.crm` queda para **G2**.
+   - Pruebas: 3417/3417 del bot en verde.
+2. **Definición del embudo** (vive en la BD, no en el repo):
+   `tenants/conaring/ajuste-embudo-hubspot.sql`. Hace respaldo, por defecto sólo muestra la
+   vista previa (`-v aplicar=1` para guardar), sólo toca Tatika y Colina, y se puede correr dos
+   veces. Probado en un Postgres en memoria con una definición armada con lo que se ve en el
+   historial: 11 `crm` cambiados, segunda corrida 0, otro embudo intacto.
+
+**Orden obligatorio:** primero desplegar el código, después correr el SQL. Al revés, el embudo
+ignora las llaves nuevas y G1 quedaría marcando `ilocalizable` a leads que sí respondieron.
 
 ---
 
