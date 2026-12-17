@@ -71,7 +71,16 @@ a la vista.
 
 ## Implementación (17-dic) — en el repo `solvot_mcm_salud`
 
-Rama local `claude/conaring-embudo-hubspot`, commit `d547fa2`, **aún sin subir**.
+Rama `claude/conaring-embudo-hubspot`, commit `5f0474e`, subida y al día con `main` (17-dic).
+Pruebas del bot sobre el `main` actual: 3425/3425. **Falta desplegar y correr el SQL.**
+
+Despliegue (desde el equipo que tiene la llave SSH del VPS y los webhooks):
+
+```bash
+git fetch origin && git checkout claude/conaring-embudo-hubspot && git pull
+scripts/desplegar.sh bot-conaring --simular   # pruebas, sin subir nada
+scripts/desplegar.sh bot-conaring             # sube a main y despliega solo Conaring
+```
 
 1. **Código del motor** (`apps/bot/src/services/embudoBotones.js`), compatible con los demás
    embudos: dos llaves nuevas y opcionales en la definición.
