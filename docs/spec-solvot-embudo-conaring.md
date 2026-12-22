@@ -105,6 +105,26 @@ ignora las llaves nuevas y G1 quedaría marcando `ilocalizable` a leads que sí 
 
 ---
 
+## Validación del 22-dic
+
+Medido en el historial de HubSpot (181 leads de Tatika y Colina desde el 5-dic):
+
+- **El código del 17-dic está en `main`; la configuración nunca se aplicó.** Desde el 18-dic,
+  Solvot sigue escribiendo `WEB CONARING` / `WHATSAPP` (5 leads), gestión comercial (16 veces)
+  y ninguna nota (34 leads tocados).
+- **Leads del formulario web (plugin de WordPress) en `Error`:** 20 de 23 errores de Tatika desde
+  el 17-nov. El plugin guarda el celular en `fax` y Solvot no lo leía. Los otros 3 traían el
+  móvil incompleto y el teléfono bien.
+- **El cierre habría pisado al asesor:** en 72 de 100 cierres sin respuesta el asesor ya había
+  puesto `Contactado` o `Pendiente` a mano (o `ilocalizable`, 7 más). Ahora se respeta.
+- La fuente y el punto de los leads del formulario web los pone un **workflow de HubSpot**
+  (`WEB CONARING` / `DIGITAL`), no Solvot.
+
+Aplicar: desplegar `bot-conaring` y después `tenants/conaring/aplicar-ajuste.sh` (vista previa)
+y `tenants/conaring/aplicar-ajuste.sh --aplicar`.
+
+---
+
 ## Cómo verificar que quedó bien
 
 Después de aplicar, con el primer lead nuevo que pase por el embudo, en HubSpot → contacto →
