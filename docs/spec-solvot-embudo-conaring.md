@@ -115,7 +115,7 @@ Medido en el historial de HubSpot (181 leads de Tatika y Colina desde el 5-dic):
 - **Leads del formulario web (plugin de WordPress) en `Error`:** 20 de 23 errores de Tatika desde
   el 17-nov. El plugin guarda el celular en `fax` y Solvot no lo leía. Los otros 3 traían el
   móvil incompleto y el teléfono bien.
-- **El cierre habría pisado al asesor:** en 72 de 100 cierres sin respuesta el asesor ya había
+- **El cierre habría pisado al asesor:** en 72 de 111 cierres sin respuesta el asesor ya había
   puesto `Contactado` o `Pendiente` a mano (o `ilocalizable`, 7 más). Ahora se respeta.
 - La fuente y el punto de los leads del formulario web los pone un **workflow de HubSpot**
   (`WEB CONARING` / `DIGITAL`), no Solvot.
